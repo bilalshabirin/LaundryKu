@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'login_screen.dart';
+
 class KasirDashboardScreen extends StatefulWidget {
   final String cashierName;
+  final VoidCallback? onLogout; // Opsional: dihubungkan ke auth/router utama
 
-  const KasirDashboardScreen({super.key, this.cashierName = 'Kasir LaundryKu'});
+  const KasirDashboardScreen({
+    super.key,
+    this.cashierName = 'Kasir LaundryKu',
+    this.onLogout,
+  });
 
   @override
   State<KasirDashboardScreen> createState() => _KasirDashboardScreenState();
@@ -120,16 +127,18 @@ class _KasirDashboardScreenState extends State<KasirDashboardScreen> {
           ),
           ElevatedButton(
             onPressed: () {
-              Navigator.pop(ctx);
-              if (Navigator.of(context).canPop()) {
-                Navigator.of(context).pop();
-              } else {
-                Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(
-                    builder: (_) => const _KasirReloginScreen(),
-                  ),
-                );
+              Navigator.of(ctx).pop(); // Tutup dialog dulu
+
+              if (widget.onLogout != null) {
+                widget.onLogout!();
+                return;
               }
+
+              // Fallback jika onLogout tidak diisi: bersihkan seluruh stack & ke LoginScreen
+              Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
+                MaterialPageRoute(builder: (_) => const LoginScreen()),
+                (route) => false,
+              );
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFDC2626),
@@ -1769,7 +1778,7 @@ class _KasirDashboardScreenState extends State<KasirDashboardScreen> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: filteredOrders.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 return _buildQueueOrderCard(filteredOrders[index]);
               },
@@ -2200,7 +2209,7 @@ class _KasirDashboardScreenState extends State<KasirDashboardScreen> {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: customers.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 10),
+            separatorBuilder: (_, _) => const SizedBox(height: 10),
             itemBuilder: (context, index) {
               final customer = customers[index];
               return _buildWhiteCard(
@@ -2475,7 +2484,7 @@ class _KasirDashboardScreenState extends State<KasirDashboardScreen> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: orders.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 10),
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
                   itemBuilder: (context, index) {
                     final order = orders[index];
                     return Container(

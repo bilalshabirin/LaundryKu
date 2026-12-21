@@ -155,7 +155,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                     ),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<String>(
-                      value: selectedShift,
+                      initialValue: selectedShift,
                       decoration: const InputDecoration(
                         labelText: 'Shift Kerja',
                         prefixIcon: Icon(Icons.schedule_rounded),
@@ -543,7 +543,9 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                                     children: [
                                       Switch(
                                         value: cashier.isActive,
-                                        activeColor: const Color(0xFF2563EB),
+                                        activeThumbColor: const Color(
+                                          0xFF2563EB,
+                                        ),
                                         onChanged: (_) {
                                           store.toggleCashierStatus(cashier.id);
                                         },

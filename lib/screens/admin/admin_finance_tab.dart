@@ -53,7 +53,7 @@ class _AdminFinanceTabState extends State<AdminFinanceTab> {
                     ),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<String>(
-                      value: category,
+                      initialValue: category,
                       decoration: const InputDecoration(labelText: 'Kategori'),
                       items:
                           const [

@@ -70,7 +70,7 @@ class AdminServicesTab extends StatelessWidget {
                         const SizedBox(width: 10),
                         Expanded(
                           child: DropdownButtonFormField<String>(
-                            value: unit,
+                            initialValue: unit,
                             decoration: const InputDecoration(
                               labelText: 'Satuan',
                             ),

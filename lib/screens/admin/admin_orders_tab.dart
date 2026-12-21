@@ -81,7 +81,7 @@ class _AdminOrdersTabState extends State<AdminOrdersTab> {
 
                       // Pilih Pelanggan
                       DropdownButtonFormField<CustomerItem>(
-                        value: selectedCustomer,
+                        initialValue: selectedCustomer,
                         decoration: const InputDecoration(
                           labelText: 'Pilih Pelanggan',
                           prefixIcon: Icon(Icons.person_outline_rounded),
@@ -104,7 +104,7 @@ class _AdminOrdersTabState extends State<AdminOrdersTab> {
 
                       // Pilih Paket Layanan
                       DropdownButtonFormField<LaundryServicePackage>(
-                        value: selectedService,
+                        initialValue: selectedService,
                         decoration: const InputDecoration(
                           labelText: 'Paket Layanan',
                           prefixIcon: Icon(
@@ -145,7 +145,7 @@ class _AdminOrdersTabState extends State<AdminOrdersTab> {
 
                       // Metode Pembayaran
                       DropdownButtonFormField<String>(
-                        value: paymentMethod,
+                        initialValue: paymentMethod,
                         decoration: const InputDecoration(
                           labelText: 'Metode Pembayaran',
                           prefixIcon: Icon(Icons.payment_rounded),
@@ -173,7 +173,7 @@ class _AdminOrdersTabState extends State<AdminOrdersTab> {
                           ),
                         ),
                         value: isPaid,
-                        activeColor: const Color(0xFF2563EB),
+                        activeThumbColor: const Color(0xFF2563EB),
                         onChanged: (val) => setModalState(() => isPaid = val),
                       ),
 
